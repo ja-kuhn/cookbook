@@ -90,6 +90,7 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(250,249,246,.92);bac
 body.view-only #btnAdd,body.view-only .fav-btn,body.view-only [data-act="edit"],body.view-only [data-act="delete"],
 body.view-only [data-act="cooked"],body.view-only #btnImport,body.view-only #inviteSec,body.view-only #ownerSetup,
 body.view-only #btnDeleteInEditor{display:none!important}
+body.sync-on #joinBox{display:none}
 .vo-badge{display:none;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:3px 9px;white-space:nowrap}
 body.view-only .vo-badge{display:inline-block}
 .empty{text-align:center;padding:56px 20px;color:var(--muted);grid-column:1/-1}
@@ -386,6 +387,16 @@ Enjoy! Let me know if you want a vegetarian version."></textarea>
       <section class="set-sec">
         <h3>Private shared cookbook</h3>
         <div class="status-line"><span class="dot" id="setDot"></span><span id="setStatus">Local only. Recipes are saved in this browser.</span></div>
+        <div id="joinBox" class="row">
+          <div>
+            <label class="f" for="jLink">Have an invite link? Paste it here</label>
+            <div style="display:flex;gap:8px">
+              <input id="jLink" class="inp" autocomplete="off" spellcheck="false" placeholder="https://…#join=…">
+              <button type="button" class="btn primary sm" id="btnJoin" style="height:auto">Join</button>
+            </div>
+            <p class="hint">Use this in the Home Screen app on iPhone, which can't open links itself.</p>
+          </div>
+        </div>
         <div id="ownerSetup">
           <p>Recipes are stored in a <b>private GitHub repo</b>. Only people you give a token to can see them; anyone else who opens this site just sees the sample recipes.</p>
           <ol>
@@ -1479,7 +1490,10 @@ var Sync = {
     Sync.timer = setTimeout(function () { Sync.now().catch(function () {}); }, 1200);
   }
 };
-function applyMode() { document.body.classList.toggle('view-only', Sync.viewOnly()); }
+function applyMode() {
+  document.body.classList.toggle('view-only', Sync.viewOnly());
+  document.body.classList.toggle('sync-on', Sync.on());
+}
 function setSyncState(s, msg) { Sync.state = s; Sync.msg = msg || ''; renderSyncUI(); }
 function renderSyncUI() {
   var cls = 'dot', text = 'Local only', long = 'Local only. Recipes are saved in this browser.';
@@ -1698,6 +1712,13 @@ function bind() {
     busyBtn($('#btnSyncNow'), Sync.now()).then(function () { toast('Up to date'); }, function (e) { toast(e.message); });
   };
   $('#btnInvite').onclick = inviteLink;
+  $('#btnJoin').onclick = function () {
+    var m = $('#jLink').value.trim().match(/#join=([A-Za-z0-9_\-+\/=]+)/);
+    if (!m) { toast('That doesn’t look like an invite link'); $('#jLink').focus(); return; }
+    $('#jLink').value = '';
+    $('#dlgSettings').close();
+    handleJoinLink(m[1]);
+  };
   $('#iMode').addEventListener('click', function (e) {
     var b = e.target.closest('[data-mode]'); if (!b) return;
     inviteMode = b.dataset.mode;

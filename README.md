@@ -1,34 +1,49 @@
-# Our Cookbook
+# Kuhn Cookbook
 
-A single-file recipe app for two people. Paste a recipe from Claude or ChatGPT, tweak the preview, save. It syncs between phones through a private GitHub Gist.
+A single-file recipe app for the family. Paste a recipe from Claude, ChatGPT, or Gemini, tweak the preview, and save. Recipes are stored in a **private** GitHub repo, so only people you invite can see them.
 
 | File | What it is |
 |---|---|
 | `index.html` | The whole app: HTML, CSS, JS. Works offline, with no build step. |
 | `add-recipe.js` | Terminal helper: `pbpaste \| node add-recipe.js` |
-| `cookbook.json` | *(optional, created by the CLI)* merged into the app on every load |
 
-## 1. Host it on GitHub Pages (about 2 minutes)
+**What's public and what isn't:** this repo (`cookbook`) is public because free GitHub Pages requires it, but it only holds app code. Your recipes live in a separate **private** repo (`cookbook-data`). A stranger who opens the site sees an empty cookbook with two sample recipes.
 
-1. Go to **github.com/new** and create a repo, e.g. `cookbook`. Make it **Public** (free Pages needs a public repo; your recipes live in a *secret* Gist, not in the repo).
-2. On the new repo page, click **uploading an existing file**, drag in `index.html` and `add-recipe.js`, then click **Commit changes**.
-3. Go to **Settings → Pages**. Under *Build and deployment*, set Source to **Deploy from a branch**, Branch to **main** and folder **/ (root)**, then click **Save**.
-4. Wait about 60 seconds and refresh. Your link appears at the top:
-   `https://<your-username>.github.io/cookbook/`
+## 1. Host the app on GitHub Pages (done)
 
-Text that link to your partner. On iPhone: open it in Safari, tap **Share → Add to Home Screen** and it behaves like an app.
+Live at **https://ja-kuhn.github.io/cookbook/**. Repo **Settings → Pages**: Deploy from a branch, **main**, **/ (root)**.
 
-## 2. Turn on shared sync (one time, on your device)
+## 2. Turn on the private shared cookbook (one time, on your device)
 
-1. Open the app, tap the **gear** icon, then **Create a GitHub token**. The link pre-selects only the `gist` scope. Pick an expiration and click **Generate token**.
-2. Paste the token, then click **Create shared Gist**. This uploads your current recipes to a new secret Gist.
-3. Click **Copy partner link** and text it to your partner. When they open it, the app asks "Connect this device?", they tap OK, and you're both on the same cookbook.
+1. **Create the private data repo:** go to github.com/new, name it `cookbook-data`, choose **Private**, and click **Create repository**. It can stay empty.
+2. **Create your token:** go to github.com/settings/personal-access-tokens/new (Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token).
+   - **Token name:** e.g. "Cookbook – me"
+   - **Expiration:** your choice
+   - **Repository access:** *Only select repositories* → `cookbook-data`
+   - **Permissions → Repository permissions → Contents:** **Read and write**
+   - Click **Generate token** and copy it (`github_pat_…`).
+3. **Connect:** open the app, tap the **gear** icon, check that the repo says `ja-kuhn/cookbook-data`, paste your token, and click **Connect**. The status turns green.
 
-After that, every add, edit, favorite, or delete syncs within a couple of seconds. Each device also pulls changes every 45 seconds and whenever the app comes back to the foreground. If you both edit the *same* recipe at the same moment, the most recent save wins.
+## 3. Invite family (no GitHub account needed for them)
 
-> The partner link contains the token. A private text message is fine; don't post it publicly. If it ever leaks, delete the token at github.com/settings/tokens and make a new one.
+Make **one token per person**, with the same steps as above:
 
-## 3. Terminal helper (`add-recipe.js`)
+- **Can edit** (e.g. your wife): Contents → **Read and write**
+- **View only** (e.g. parents): Contents → **Read-only**
+
+Then, in the app: gear → **Invite family** → enter their name, paste *their* token, pick **Can edit** or **View only**, and click **Copy invite link**. Text them the link. When they open it, they tap OK and they're in.
+
+- To remove someone, delete *their* token on GitHub (Settings → Developer settings → Fine-grained tokens). Nobody else is affected.
+- When a token expires, regenerate it and send that person a new invite link.
+- Invite links contain the token, so send them privately (a text is fine).
+- View-only devices can browse, search, scale, check off, and print, but they can't add, edit, delete, favorite, or mark as cooked.
+- If someone gets an "edit" link with a read-only token, their device switches to view-only automatically.
+
+**How sync works:** changes save to the private repo about a second after you make them. Every device pulls updates every 45 seconds and whenever the app comes back to the foreground. If two people edit the *same* recipe at once, the most recent save wins. Every save is a commit in `cookbook-data`, so you have full history and can undo anything on GitHub.
+
+On iPhone: open the link in Safari → **Share → Add to Home Screen**.
+
+## 4. Terminal helper (`add-recipe.js`)
 
 Requires Node 18+ (Windows: `winget install OpenJS.NodeJS.LTS`).
 
@@ -43,23 +58,19 @@ node add-recipe.js --clip --dry-run            # just show what it parsed
 Get-Clipboard | node add-recipe.js             # Windows PowerShell
 ```
 
-Where recipes go:
+To send recipes straight to the private cookbook, set these once:
 
-* **Shared Gist (recommended):** set these once in your shell profile:
-  ```bash
-  export COOKBOOK_GIST_ID=<the Gist ID shown in the app's Sync settings>
-  export COOKBOOK_TOKEN=<the same gist-scoped token>
-  ```
-  On Windows, use `setx COOKBOOK_GIST_ID ...` and `setx COOKBOOK_TOKEN ...`. If you use the GitHub CLI (`gh`), the token is picked up automatically.
-* **No Gist set:** the recipe is appended to `cookbook.json` next to the script. Commit and push it to the Pages repo and the app merges it in on the next load.
+```powershell
+setx COOKBOOK_REPO "ja-kuhn/cookbook-data"
+setx COOKBOOK_TOKEN "github_pat_..."           # a Read and write token
+```
 
-The CLI loads its parser directly out of `index.html`, so it always parses exactly like the app.
+Without them, recipes are saved to `cookbook-import.json` on your computer; load it with gear → **Import JSON**. That file is git-ignored, so it never ends up in this public repo.
 
 ## Features
 
-* **Smart Paste:** pulls out the title, prep/cook/total time, servings, macros (calories, protein, carbs, fiber, fat, sat fat, sugar, sodium), ingredients with sub-groups, steps, and chef's notes. It strips chat filler like "Sure! Here's…" or "Let me know if…" and handles markdown, tables, emoji, and unicode fractions. Shows an editable preview before saving.
-* **Kitchen mode:** a *Keep screen awake* toggle (Screen Wake Lock: Safari 16.4+, Chrome, Edge). Tap ingredients and steps to check them off; the next step stays highlighted.
-* **Scaling:** ½×, 1×, 1½×, 2× rescale quantities, including `1 1/2`, `½`, `2–3`, `1.5`, and `200g`, and the servings count.
-* **Find things:** instant search across titles, ingredients, and tags; tag pills; ★ Favorites; Cooked Recently (tap **Mark as cooked**).
-* **Print:** clean print layout without buttons or navigation.
-* **Backup:** Export and Import JSON in the settings panel. Import merges and never wipes anything.
+* **Smart Paste:** pulls out the title, times, servings, macros (calories, protein, carbs, fiber, fat, sat fat, sugar, sodium), ingredients with sub-groups, steps, and chef's notes. It strips chat filler and shows an editable preview before saving.
+* **Kitchen mode:** a *Keep screen awake* toggle, plus tap-to-check ingredients and steps.
+* **Scaling:** ½×, 1×, 1½×, 2× rescale quantities, including fractions, ranges, decimals, and grams.
+* **Find things:** instant search; tag pills (High-Protein, High-Fiber, Quick Weeknight, Mains, Sides, Breakfast, Baking); ★ Favorites; Cooked Recently.
+* **Print:** clean print layout. **Backup:** Export and Import JSON (import merges and never wipes anything).

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#FAF9F6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cookbook">
-<title>Our Cookbook</title>
+<title>Kuhn Cookbook</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23a8492a'/><text x='50' y='67' font-size='52' text-anchor='middle' fill='white' font-family='Georgia,serif'>C</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,10 +54,8 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(250,249,246,.92);bac
 @keyframes pulse{50%{opacity:.3}}
 
 /* List */
-.hero{padding:34px 0 4px}
-.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,5.5vw,3.3rem);line-height:1.04;letter-spacing:-.025em;margin:0 0 6px}
-.hero h1 em{font-style:italic;color:var(--accent);padding-right:.12em}
-.hero p{margin:0;color:var(--muted)}
+.hero{padding:22px 0 0}
+.hero p{margin:0;color:var(--muted);font-size:.85rem}
 .toolbar{position:sticky;top:calc(64px + env(safe-area-inset-top));z-index:10;background:var(--bg);padding:14px 0 8px}
 .search{position:relative}
 .search input{width:100%;height:48px;border:1px solid var(--line-2);background:var(--card);border-radius:12px;padding:0 16px 0 44px;font-size:1rem;outline:none;-webkit-appearance:none}
@@ -88,6 +86,12 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(250,249,246,.92);bac
 .fav-btn{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:transparent;cursor:pointer;color:#cfc8ba;display:grid;place-items:center}
 .fav-btn:hover{background:rgba(0,0,0,.04)}
 .fav-btn.on{color:#d39e00}
+/* View-only devices: hide everything that changes shared data */
+body.view-only #btnAdd,body.view-only .fav-btn,body.view-only [data-act="edit"],body.view-only [data-act="delete"],
+body.view-only [data-act="cooked"],body.view-only #btnImport,body.view-only #inviteSec,body.view-only #ownerSetup,
+body.view-only #btnDeleteInEditor{display:none!important}
+.vo-badge{display:none;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:3px 9px;white-space:nowrap}
+body.view-only .vo-badge{display:inline-block}
 .empty{text-align:center;padding:56px 20px;color:var(--muted);grid-column:1/-1}
 .empty h3{font-family:var(--serif);color:var(--ink);font-weight:500;font-size:1.5rem;margin:0 0 6px}
 
@@ -242,8 +246,9 @@ pre.code{display:block;padding:10px 12px;white-space:pre-wrap;word-break:break-a
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#/">Our Cookbook <small>Recipes for two</small></a>
+    <a class="brand" href="#/">Kuhn Cookbook <small>Recipes for two</small></a>
     <div class="spacer"></div>
+    <span class="vo-badge" title="You can browse and cook from this cookbook, but not change it">View only</span>
     <button class="sync-pill" id="syncPill" title="Sync settings"><span class="dot" id="syncDot"></span><span id="syncText" class="hide-sm">Local only</span></button>
     <button class="btn icon ghost" id="btnSettings" aria-label="Sync &amp; backup settings" title="Sync &amp; backup">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -255,7 +260,6 @@ pre.code{display:block;padding:10px 12px;white-space:pre-wrap;word-break:break-a
 <main>
   <section id="list" class="wrap">
     <div class="hero">
-      <h1>What are we <em>cooking</em> tonight?</h1>
       <p id="heroSub"></p>
     </div>
     <div class="toolbar">
@@ -380,29 +384,51 @@ Enjoy! Let me know if you want a vegetarian version."></textarea>
     </div>
     <div class="dlg-body">
       <section class="set-sec">
-        <h3>Shared cloud sync (GitHub Gist)</h3>
+        <h3>Private shared cookbook</h3>
         <div class="status-line"><span class="dot" id="setDot"></span><span id="setStatus">Local only. Recipes are saved in this browser.</span></div>
-        <ol>
-          <li><a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Our%20Cookbook" target="_blank" rel="noopener">Create a GitHub token</a> with <b>only</b> the <code>gist</code> box ticked. Set the expiration you like.</li>
-          <li>Paste it below, then click <b>Create shared Gist</b> on the first device (or paste an existing Gist ID and click <b>Connect</b>).</li>
-          <li>Click <b>Copy partner link</b> and text it to the other person. Opening it connects their device in one tap.</li>
-        </ol>
-        <div class="row">
-          <div><label class="f" for="sToken">GitHub token</label><input id="sToken" class="inp" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_… or github_pat_…"></div>
-        </div>
-        <div class="row">
-          <div><label class="f" for="sGist">Gist ID</label><input id="sGist" class="inp" autocomplete="off" spellcheck="false" placeholder="Leave blank, then click Create shared Gist"><p class="hint">You can paste the full gist URL too.</p></div>
+        <div id="ownerSetup">
+          <p>Recipes are stored in a <b>private GitHub repo</b>. Only people you give a token to can see them; anyone else who opens this site just sees the sample recipes.</p>
+          <ol>
+            <li><a href="https://github.com/new?name=cookbook-data&amp;visibility=private" target="_blank" rel="noopener">Create a private repo</a> named <code>cookbook-data</code>.</li>
+            <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a fine-grained token</a>: <b>Repository access</b> → <i>Only select repositories</i> → <code>cookbook-data</code>. <b>Permissions</b> → <i>Contents</i> → <b>Read and write</b>.</li>
+            <li>Paste both below and click <b>Connect</b>.</li>
+          </ol>
+          <div class="row">
+            <div><label class="f" for="sRepo">Private data repo</label><input id="sRepo" class="inp" autocomplete="off" spellcheck="false" placeholder="your-username/cookbook-data"></div>
+          </div>
+          <div class="row">
+            <div><label class="f" for="sToken">Your token</label><input id="sToken" class="inp" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></div>
+          </div>
         </div>
         <div class="btnrow">
           <button type="button" class="btn primary sm" id="btnConnect">Connect</button>
-          <button type="button" class="btn sm" id="btnCreateGist">Create shared Gist</button>
           <button type="button" class="btn sm" id="btnSyncNow">Sync now</button>
-          <button type="button" class="btn sm" id="btnPartner">Copy partner link</button>
           <button type="button" class="btn sm ghost danger" id="btnDisconnect">Disconnect this device</button>
         </div>
-        <p class="hint" style="margin-top:12px">The token is stored only in this browser. The partner link contains it, so send it privately (a text message is fine) and don't post it publicly.</p>
+        <p class="hint" style="margin-top:12px">Your token is stored only in this browser.</p>
       </section>
-      <section class="set-sec">
+      <section class="set-sec" id="inviteSec">
+        <h3>Invite family</h3>
+        <p>Make a <b>separate token for each person</b> (same steps as above). Choose <i>Contents → Read and write</i> for someone who can add and edit, or <b>Read-only</b> for view-only. Deleting a person's token later on GitHub removes only their access.</p>
+        <div class="row">
+          <div><label class="f" for="iName">Who is it for?</label><input id="iName" class="inp" autocomplete="off" placeholder="e.g. Mom (just a label for the link)"></div>
+        </div>
+        <div class="row">
+          <div><label class="f" for="iToken">Their token</label><input id="iToken" class="inp" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></div>
+        </div>
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px">
+          <span class="seg-label">Access</span>
+          <div class="seg" role="group" aria-label="Access level" id="iMode">
+            <button type="button" data-mode="edit" aria-pressed="true">Can edit</button>
+            <button type="button" data-mode="view" aria-pressed="false">View only</button>
+          </div>
+        </div>
+        <div class="btnrow">
+          <button type="button" class="btn primary sm" id="btnInvite">Copy invite link</button>
+        </div>
+        <p class="hint" style="margin-top:12px">The invite link contains their token, so send it privately (a text message is fine). Opening it connects their device in one tap. They don't need a GitHub account.</p>
+      </section>
+      <section class="set-sec" id="backupSec">
         <h3>Backup</h3>
         <p>Download everything as a JSON file, or import a backup (it merges in, nothing is lost).</p>
         <div class="btnrow">
@@ -417,7 +443,7 @@ Enjoy! Let me know if you want a vegetarian version."></textarea>
         <pre class="code">pbpaste | node add-recipe.js            # macOS
 Get-Clipboard | node add-recipe.js      # Windows PowerShell
 node add-recipe.js --clip --tags Mains  # reads the clipboard itself</pre>
-        <p class="hint">With <code>COOKBOOK_GIST_ID</code> + <code>COOKBOOK_TOKEN</code> set, the recipe lands in the shared Gist. Without them it's added to <code>cookbook.json</code> next to this page, and the app merges that file in on every load.</p>
+        <p class="hint">With <code>COOKBOOK_REPO</code> (e.g. <code>you/cookbook-data</code>) and <code>COOKBOOK_TOKEN</code> set, the recipe goes straight into the private cookbook.</p>
       </section>
     </div>
   </div>
@@ -616,6 +642,7 @@ var CookCore = (function () {
     if (/\b(oats?|oatmeal|pancakes?|waffles?|granola|smoothie|frittata|omelet(?:te)?|scramble|breakfast|muffins?|parfait|egg bites|french toast|chia pudding)\b/.test(title)) t.push('Breakfast');
     else if (/\b(salad|slaw|side|roasted (?:veg\w*|broccoli|carrots|potatoes|sweet potatoes)|mash(?:ed)?|fries|pilaf|green beans)\b/.test(title) && !(num(n.protein) >= 25)) t.push('Sides');
     else if (/\b(chicken|beef|pork|turkey|salmon|fish|cod|shrimp|tofu|tempeh|steak|chili|curry|stew|bowls?|tacos?|burgers?|pasta|skillet|stir[- ]?fry|casserole|lasagna|meatballs?|sheet[- ]pan|soup)\b/.test(title)) t.push('Mains');
+    if (/\b(breads?|loaf|muffins?|cookies?|cakes?|cupcakes?|brownies?|blondies?|scones?|biscuits?|pies?|tarts?|galettes?|rolls|buns|bagels?|focaccia|sourdough|banana bread|cobbler|crisp|crumble|baked goods|bars)\b/.test(title)) t.push('Baking');
     return t;
   }
 
@@ -904,7 +931,7 @@ var $ = function (s, el) { return (el || document).querySelector(s); };
 var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 var KEYS = { data: 'cookbook.v1.data', sync: 'cookbook.v1.sync', dirty: 'cookbook.v1.dirty', checks: 'cookbook.v1.checks' };
-var DEFAULT_TAGS = ['High-Protein', 'High-Fiber', 'Quick Weeknight', 'Mains', 'Sides', 'Breakfast'];
+var DEFAULT_TAGS = ['High-Protein', 'High-Fiber', 'Quick Weeknight', 'Mains', 'Sides', 'Breakfast', 'Baking'];
 var DAY = 864e5;
 
 /* ---------- seed data ---------- */
@@ -996,6 +1023,7 @@ function persist(changed) {
 function live() { return recipes.filter(function (r) { return !r.deleted; }); }
 function byId(id) { for (var i = 0; i < recipes.length; i++) if (recipes[i].id === id && !recipes[i].deleted) return recipes[i]; return null; }
 function upsert(r) {
+  if (Sync.viewOnly()) { toast('This cookbook is view-only on this device'); return false; }
   r.updatedAt = Math.max(Date.now(), (r.updatedAt || 0) + 1);
   var i = recipes.findIndex(function (x) { return x.id === r.id; });
   if (i >= 0) recipes[i] = r; else recipes.push(r);
@@ -1204,7 +1232,7 @@ document.addEventListener('visibilitychange', function () {
 /* ---------- routing ---------- */
 function route() {
   var h = location.hash;
-  if (h.indexOf('#setup=') === 0) { handleSetupLink(h.slice(7)); return; }
+  if (h.indexOf('#join=') === 0) { handleJoinLink(h.slice(6)); return; }
   var m = h.match(/^#\/r\/(.+)$/), id = m ? decodeURIComponent(m[1]) : null, r = id && byId(id);
   if (r) {
     if (!ui.currentId) ui.listScroll = window.scrollY;
@@ -1212,14 +1240,14 @@ function route() {
     ui.currentId = id;
     $('#list').hidden = true; $('#detail').hidden = false;
     renderDetail(r);
-    document.title = r.title + ' · Our Cookbook';
+    document.title = r.title + ' · Kuhn Cookbook';
   } else {
     var wasDetail = !!ui.currentId;
     ui.currentId = null;
     if (Wake.want) Wake.set(false);
     $('#detail').hidden = true; $('#list').hidden = false;
     renderList();
-    document.title = 'Our Cookbook';
+    document.title = 'Kuhn Cookbook';
     if (wasDetail) window.scrollTo(0, ui.listScroll || 0);
   }
 }
@@ -1335,167 +1363,215 @@ function deleteRecipe(id) {
   toast('Recipe deleted', 'Undo', function () { backup.updatedAt = 0; upsert(C.normalizeRecipe(backup)); refresh(); });
 }
 
-/* ---------- sync (GitHub Gist) ---------- */
+/* ---------- sync (private GitHub repo via the Contents API) ---------- */
+function b64encode(str) {
+  var bytes = new TextEncoder().encode(str), bin = '';
+  for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+function b64decode(b64) {
+  var bin = atob(String(b64).replace(/\s/g, '')), bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function parseRepo(v) {
+  v = String(v || '').trim().replace(/\.git$/, '').replace(/\/+$/, '');
+  var m = v.match(/(?:github\.com\/)?([A-Za-z0-9-]+)\/([A-Za-z0-9._-]+)$/);
+  return m ? m[1] + '/' + m[2] : '';
+}
 var Sync = {
-  cfg: null, state: 'off', msg: '', last: 0, timer: null, chain: Promise.resolve(),
-  load: function () { try { Sync.cfg = JSON.parse(localStorage.getItem(KEYS.sync) || 'null'); } catch (e) { Sync.cfg = null; } },
-  on: function () { return !!(Sync.cfg && Sync.cfg.token && Sync.cfg.gistId); },
-  save: function (cfg) {
-    Sync.cfg = cfg;
-    if (cfg) localStorage.setItem(KEYS.sync, JSON.stringify(cfg)); else localStorage.removeItem(KEYS.sync);
-    renderSyncUI();
+  cfg: null, state: 'off', msg: '', last: 0, timer: null, chain: Promise.resolve(), sha: null,
+  load: function () {
+    try { Sync.cfg = JSON.parse(localStorage.getItem(KEYS.sync) || 'null'); } catch (e) { Sync.cfg = null; }
+    if (Sync.cfg && !Sync.cfg.repo) Sync.cfg = null;   // ignore old Gist-style settings
+    applyMode();
   },
-  api: function (path, opts, token) {
+  on: function () { return !!(Sync.cfg && Sync.cfg.token && Sync.cfg.repo); },
+  viewOnly: function () { return !!(Sync.on() && Sync.cfg.view); },
+  save: function (cfg) {
+    Sync.cfg = cfg; Sync.sha = null;
+    if (cfg) localStorage.setItem(KEYS.sync, JSON.stringify(cfg)); else localStorage.removeItem(KEYS.sync);
+    applyMode(); renderSyncUI();
+  },
+  api: function (path, opts, token, accept) {
     opts = opts || {};
-    var headers = { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + (token || Sync.cfg.token) };
+    var headers = { 'Accept': accept || 'application/vnd.github+json', 'Authorization': 'Bearer ' + (token || Sync.cfg.token) };
     if (opts.body) headers['Content-Type'] = 'application/json';
     return fetch('https://api.github.com' + path, { method: opts.method || 'GET', body: opts.body, headers: headers, cache: 'no-store' })
       .then(function (res) {
-        if (res.ok) return res.json();
+        if (res.ok) return accept ? res.text() : res.json();
         return res.json().catch(function () { return {}; }).then(function (j) {
           var m = (j && j.message ? j.message : res.statusText) + ' (' + res.status + ')';
-          if (res.status === 401) m = 'GitHub rejected the token (401). Check it, or create a new one with the “gist” scope.';
-          if (res.status === 404) m = 'Gist not found (404). Check the Gist ID, and that the token belongs to the account that owns it.';
-          if (res.status === 403 && /rate limit/i.test(m)) m = 'GitHub rate limit reached. Sync will retry shortly.';
-          throw new Error(m);
+          if (res.status === 401) m = 'GitHub rejected the token (401). It may have expired or been deleted.';
+          else if (res.status === 404) m = 'Repo not found (404). Check the repo name, and that the token was given access to it.';
+          else if (res.status === 403 && /rate limit/i.test(m)) m = 'GitHub rate limit reached. Sync will retry shortly.';
+          var err = new Error(m); err.status = res.status; throw err;
         });
-      }, function () { throw new Error('Offline or GitHub unreachable. Changes are saved locally and will sync later.'); });
+      }, function () { throw new Error('Offline or GitHub unreachable. Changes are saved on this device and will sync later.'); });
   },
+  path: function (cfg) { return '/repos/' + cfg.repo + '/contents/' + C.DATA_FILE; },
   read: function (cfg) {
     cfg = cfg || Sync.cfg;
-    return Sync.api('/gists/' + cfg.gistId, {}, cfg.token).then(function (g) {
-      var f = g.files && g.files[C.DATA_FILE];
-      if (!f) return { recipes: [], missing: true };
-      var p = f.truncated && f.raw_url ? fetch(f.raw_url, { cache: 'no-store' }).then(function (r) { return r.text(); }) : Promise.resolve(f.content);
+    return Sync.api(Sync.path(cfg), {}, cfg.token).then(function (f) {
+      var p = (f.content && f.encoding === 'base64') ? Promise.resolve(b64decode(f.content))
+        : Sync.api(Sync.path(cfg), {}, cfg.token, 'application/vnd.github.raw+json');   // files over 1 MB
       return p.then(function (txt) {
-        var d; try { d = JSON.parse(txt || '{}'); } catch (e) { throw new Error('The Gist’s ' + C.DATA_FILE + ' isn’t valid JSON.'); }
-        return { recipes: Array.isArray(d) ? d : (d.recipes || []) };
+        var d; try { d = JSON.parse(txt || '{}'); } catch (e) { throw new Error('The repo’s ' + C.DATA_FILE + ' isn’t valid JSON.'); }
+        return { recipes: Array.isArray(d) ? d : (d.recipes || []), sha: f.sha };
       });
+    }, function (e) {
+      if (e.status === 404) return { recipes: [], sha: null, missing: true };
+      throw e;
     });
   },
-  write: function (list, cfg) {
+  write: function (list, sha, cfg) {
     cfg = cfg || Sync.cfg;
-    var files = {}; files[C.DATA_FILE] = { content: JSON.stringify(C.wrapData(list), null, 1) };
-    return Sync.api('/gists/' + cfg.gistId, { method: 'PATCH', body: JSON.stringify({ files: files }) }, cfg.token);
+    var n = list.filter(function (r) { return !r.deleted; }).length;
+    var body = { message: 'Update cookbook (' + n + ' recipes)', content: b64encode(JSON.stringify(C.wrapData(list), null, 1) + '\n') };
+    if (sha) body.sha = sha;
+    return Sync.api(Sync.path(cfg), { method: 'PUT', body: JSON.stringify(body) }, cfg.token).then(function (res) {
+      return res && res.content ? res.content.sha : null;
+    });
   },
+  /** Pull, merge, and push if needed. Retries once if someone else saved in between. */
   now: function () {
     if (!Sync.on()) return Promise.resolve();
     var job = Sync.chain.then(function () {
       if (!Sync.on()) return;
       setSyncState('busy', 'Syncing…');
       var dirtyMark = localStorage.getItem(KEYS.dirty);
-      return Sync.read().then(function (remote) {
-        var before = JSON.stringify(recipes);
-        var merged = C.mergeRecipes(recipes, remote.recipes);
-        recipes = merged;
-        var changedHere = JSON.stringify(recipes) !== before;
-        if (changedHere) persist(false);
-        var push = remote.missing || C.needsPush(merged, remote.recipes);
-        return (push ? Sync.write(merged) : Promise.resolve()).then(function () {
-          if (localStorage.getItem(KEYS.dirty) === dirtyMark) localStorage.removeItem(KEYS.dirty);
-          Sync.last = Date.now();
-          setSyncState('ok', '');
-          if (changedHere) refresh();
+      var attempt = function (tries) {
+        return Sync.read().then(function (remote) {
+          var before = JSON.stringify(recipes);
+          if (Sync.viewOnly()) recipes = C.mergeRecipes([], remote.recipes);    // view-only mirrors the shared copy exactly
+          else recipes = C.mergeRecipes(recipes, remote.recipes);
+          var changedHere = JSON.stringify(recipes) !== before;
+          if (changedHere) persist(false);
+          var push = !Sync.viewOnly() && (remote.missing || C.needsPush(recipes, remote.recipes));
+          var p = push ? Sync.write(recipes, remote.sha) : Promise.resolve(remote.sha);
+          return p.then(function (sha) {
+            Sync.sha = sha;
+            if (localStorage.getItem(KEYS.dirty) === dirtyMark) localStorage.removeItem(KEYS.dirty);
+            Sync.last = Date.now();
+            setSyncState('ok', '');
+            if (changedHere) refresh();
+          }, function (e) {
+            if ((e.status === 409 || e.status === 422) && tries > 0) return attempt(tries - 1);
+            if (e.status === 403 && !Sync.viewOnly()) {
+              // the token can read but not write: switch this device to view-only
+              Sync.save(Object.assign({}, Sync.cfg, { view: true }));
+              localStorage.removeItem(KEYS.dirty);
+              return attempt(0).then(function () { toast('This token is view-only, so this device is now in view-only mode.'); });
+            }
+            throw e;
+          });
         });
-      }).catch(function (e) { setSyncState('err', e.message); throw e; });
+      };
+      return attempt(2).catch(function (e) { setSyncState('err', e.message); throw e; });
     });
     Sync.chain = job.catch(function () {});
     return job;
   },
   schedule: function () {
+    if (Sync.viewOnly()) return;
     clearTimeout(Sync.timer);
     setSyncState('busy', 'Saving…');
     Sync.timer = setTimeout(function () { Sync.now().catch(function () {}); }, 1200);
   }
 };
+function applyMode() { document.body.classList.toggle('view-only', Sync.viewOnly()); }
 function setSyncState(s, msg) { Sync.state = s; Sync.msg = msg || ''; renderSyncUI(); }
 function renderSyncUI() {
   var cls = 'dot', text = 'Local only', long = 'Local only. Recipes are saved in this browser.';
   if (Sync.on()) {
+    var who = Sync.viewOnly() ? ' (view only)' : '';
     if (Sync.state === 'busy') { cls += ' busy'; text = Sync.msg || 'Syncing…'; long = text; }
     else if (Sync.state === 'err') { cls += ' err'; text = 'Sync error'; long = Sync.msg; }
-    else if (Sync.last) { cls += ' ok'; text = 'Synced'; long = 'Synced with Gist ' + Sync.cfg.gistId.slice(0, 8) + '… at ' + new Date(Sync.last).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '.'; }
-    else { cls += ' busy'; text = 'Connecting…'; long = 'Connecting to Gist…'; }
+    else if (Sync.last) { cls += ' ok'; text = 'Synced'; long = 'Connected to ' + Sync.cfg.repo + who + '. Last synced ' + new Date(Sync.last).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '.'; }
+    else { cls += ' busy'; text = 'Connecting…'; long = 'Connecting to ' + Sync.cfg.repo + '…'; }
   }
   $('#syncDot').className = cls; $('#syncText').textContent = text;
   $('#setDot').className = cls; $('#setStatus').textContent = long;
   $('#syncPill').title = long;
-}
-function parseGistId(v) {
-  v = String(v || '').trim();
-  var m = v.match(/([0-9a-f]{20,})\/?(?:#.*)?$/i);
-  return m ? m[1] : v.replace(/[^\w]/g, '');
 }
 function busyBtn(btn, p) {
   var label = btn.textContent; btn.disabled = true; btn.textContent = 'Working…';
   return p.then(function (x) { btn.disabled = false; btn.textContent = label; return x; },
     function (e) { btn.disabled = false; btn.textContent = label; throw e; });
 }
+/** Confirms the token can open the repo, and warns if the repo is public. */
+function checkRepo(cfg) {
+  return Sync.api('/repos/' + cfg.repo, {}, cfg.token).then(function (info) {
+    if (info && info.private === false && !confirm(cfg.repo + ' is a PUBLIC repo, so anyone could read your recipes.\n\nUse it anyway?')) {
+      var e = new Error('Cancelled. Make the repo private on GitHub (Settings → Danger Zone → Change visibility), then try again.'); throw e;
+    }
+    return info;
+  });
+}
 function connectSync() {
-  var token = $('#sToken').value.trim(), gistId = parseGistId($('#sGist').value);
-  if (!token) { toast('Paste your GitHub token first'); $('#sToken').focus(); return; }
-  if (!gistId) { toast('Paste a Gist ID, or click “Create shared Gist”'); $('#sGist').focus(); return; }
-  var cfg = { token: token, gistId: gistId };
-  busyBtn($('#btnConnect'), Sync.read(cfg)).then(function () {
-    Sync.save(cfg); $('#sGist').value = gistId;
+  var repo = parseRepo($('#sRepo').value), token = $('#sToken').value.trim();
+  if (!repo) { toast('Enter the repo as username/cookbook-data'); $('#sRepo').focus(); return; }
+  if (!token) { toast('Paste your token first'); $('#sToken').focus(); return; }
+  var cfg = { repo: repo, token: token, view: false };
+  busyBtn($('#btnConnect'), checkRepo(cfg)).then(function () {
+    Sync.save(cfg); $('#sRepo').value = repo;
+    localStorage.setItem(KEYS.dirty, String(Date.now()));
     return Sync.now();
-  }).then(function () { toast('Connected. This cookbook is now shared.'); renderList(); })
-    .catch(function (e) { setSyncState('err', e.message); toast(e.message); });
-}
-function createGist() {
-  var token = $('#sToken').value.trim();
-  if (!token) { toast('Paste your GitHub token first'); $('#sToken').focus(); return; }
-  var files = {}; files[C.DATA_FILE] = { content: JSON.stringify(C.wrapData(recipes), null, 1) };
-  var body = JSON.stringify({ description: 'Our Cookbook: shared recipe data (managed by the cookbook app)', public: false, files: files });
-  busyBtn($('#btnCreateGist'), Sync.api('/gists', { method: 'POST', body: body }, token)).then(function (g) {
-    $('#sGist').value = g.id;
-    Sync.save({ token: token, gistId: g.id });
-    Sync.last = Date.now(); setSyncState('ok');
-    toast('Shared Gist created. Now copy the partner link.');
+  }).then(function () {
+    toast(Sync.viewOnly() ? 'Connected (view only)' : 'Connected. Your cookbook is now private and shared.');
     renderList();
-  }).catch(function (e) { toast(e.message); });
+  }).catch(function (e) { if (Sync.on()) setSyncState('err', e.message); toast(e.message); });
 }
-function partnerLink() {
-  if (!Sync.on()) { toast('Connect sync first'); return; }
-  var payload = btoa(JSON.stringify({ t: Sync.cfg.token, g: Sync.cfg.gistId })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  var url = location.href.split('#')[0] + '#setup=' + payload;
-  var done = function () { toast('Partner link copied. Text it to the other device.'); };
-  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link:', url); });
-  else prompt('Copy this link:', url);
+var inviteMode = 'edit';
+function inviteLink() {
+  if (!Sync.on() || Sync.viewOnly()) { toast('Connect this device first'); return; }
+  var token = $('#iToken').value.trim(), name = $('#iName').value.trim();
+  if (!token) { toast('Paste the token you made for them'); $('#iToken').focus(); return; }
+  if (token === Sync.cfg.token && !confirm('That’s your own token. Give them their own instead, so you can remove their access later without affecting you.\n\nUse your token anyway?')) return;
+  var cfg = { repo: Sync.cfg.repo, token: token };
+  busyBtn($('#btnInvite'), Sync.api('/repos/' + cfg.repo, {}, token)).then(function () {
+    var payload = { r: cfg.repo, t: token };
+    if (inviteMode === 'view') payload.v = 1;
+    if (name) payload.n = name.slice(0, 40);
+    var enc = b64encode(JSON.stringify(payload)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    var url = location.href.split('#')[0] + '#join=' + enc;
+    var done = function () {
+      toast((inviteMode === 'view' ? 'View-only' : 'Edit') + ' invite copied' + (name ? ' for ' + name : '') + '. Text it to them.');
+      $('#iToken').value = ''; $('#iName').value = '';
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link:', url); done(); });
+    else { prompt('Copy this link:', url); done(); }
+  }).catch(function (e) { toast('That token can’t open ' + cfg.repo + ': ' + e.message); });
 }
-function handleSetupLink(enc) {
-  var cfg = null;
+function handleJoinLink(enc) {
+  var cfg = null, name = '';
   try {
-    var j = JSON.parse(atob(enc.replace(/-/g, '+').replace(/_/g, '/')));
-    if (j && j.t && j.g) cfg = { token: String(j.t), gistId: String(j.g) };
+    var j = JSON.parse(b64decode(enc.replace(/-/g, '+').replace(/_/g, '/')));
+    if (j && j.t && j.r) { cfg = { repo: String(j.r), token: String(j.t), view: !!j.v }; name = j.n ? String(j.n) : ''; }
   } catch (e) {}
   history.replaceState(null, '', location.pathname + location.search + '#/');
-  if (!cfg) { toast('That setup link looks broken'); route(); return; }
-  if (Sync.on() && Sync.cfg.gistId === cfg.gistId && Sync.cfg.token === cfg.token) { toast('This device is already connected'); route(); return; }
-  if (confirm('Connect this device to the shared cookbook?\n\nRecipes will sync with your partner automatically.')) {
+  if (!cfg) { toast('That invite link looks broken. Ask for a new one.'); route(); return; }
+  if (Sync.on() && Sync.cfg.repo === cfg.repo && Sync.cfg.token === cfg.token) { toast('This device is already connected'); route(); return; }
+  var msg = (name ? 'Hi ' + name + '! ' : '') + 'Open the shared Kuhn Cookbook on this device?\n\n' +
+    (cfg.view ? 'You’ll be able to browse, scale and cook from every recipe (view only).' : 'You’ll be able to add and edit recipes, and everything stays in sync.');
+  if (confirm(msg)) {
     Sync.save(cfg);
-    Sync.now().then(function () { toast('Connected! You’re sharing one cookbook now.'); }, function (e) { toast(e.message); });
+    Sync.now().then(function () {
+      toast(cfg.view ? 'Connected! Enjoy the cookbook.' : 'Connected! You’re sharing one cookbook now.');
+    }, function (e) { toast(e.message); });
   }
   route();
 }
 function disconnectSync() {
   if (!Sync.on()) { toast('This device isn’t connected'); return; }
-  if (!confirm('Disconnect this device from sync? Recipes stay on this device; the shared Gist is not touched.')) return;
-  Sync.save(null); $('#sToken').value = ''; $('#sGist').value = '';
-  setSyncState('off'); renderList();
+  var msg = Sync.viewOnly() ? 'Disconnect this device from the shared cookbook?'
+    : 'Disconnect this device? Recipes stay on this device; the private repo is not touched.';
+  if (!confirm(msg)) return;
+  var wasView = Sync.viewOnly();
+  Sync.save(null); $('#sToken').value = '';
+  if (wasView) { recipes = SEEDS.map(C.normalizeRecipe); persist(false); }
+  setSyncState('off'); refresh(); renderList();
   toast('Disconnected. This device is local-only now.');
-}
-
-/* ---------- static cookbook.json (written by add-recipe.js) ---------- */
-function mergeStaticFile() {
-  if (location.protocol === 'file:') return;
-  fetch(C.DATA_FILE + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-    var list = d && (Array.isArray(d) ? d : d.recipes);
-    if (!Array.isArray(list) || !list.length) return;
-    var before = JSON.stringify(recipes);
-    recipes = C.mergeRecipes(recipes, list);
-    if (JSON.stringify(recipes) !== before) { persist(true); refresh(); }
-  }).catch(function () {});
 }
 
 /* ---------- backup ---------- */
@@ -1528,10 +1604,12 @@ function importJSON(file) {
 
 /* ---------- events ---------- */
 function bind() {
-  $('#btnAdd').onclick = function () { openEditor(null); };
+  $('#btnAdd').onclick = function () { if (!Sync.viewOnly()) openEditor(null); };
   $('#btnSettings').onclick = $('#syncPill').onclick = function () {
     $('#sToken').value = Sync.cfg ? Sync.cfg.token : '';
-    $('#sGist').value = Sync.cfg ? Sync.cfg.gistId : '';
+    var owner = /\.github\.io$/i.test(location.hostname) ? location.hostname.split('.')[0] : '';
+    $('#sRepo').value = Sync.cfg ? Sync.cfg.repo : (owner ? owner + '/cookbook-data' : '');
+    $('#iToken').value = ''; $('#iName').value = '';
     renderSyncUI();
     $('#dlgSettings').showModal();
   };
@@ -1615,12 +1693,16 @@ function bind() {
 
   // settings
   $('#btnConnect').onclick = connectSync;
-  $('#btnCreateGist').onclick = createGist;
   $('#btnSyncNow').onclick = function () {
     if (!Sync.on()) { toast('Connect sync first'); return; }
     busyBtn($('#btnSyncNow'), Sync.now()).then(function () { toast('Up to date'); }, function (e) { toast(e.message); });
   };
-  $('#btnPartner').onclick = partnerLink;
+  $('#btnInvite').onclick = inviteLink;
+  $('#iMode').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mode]'); if (!b) return;
+    inviteMode = b.dataset.mode;
+    $$('#iMode button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+  });
   $('#btnDisconnect').onclick = disconnectSync;
   $('#btnExport').onclick = exportJSON;
   $('#btnImport').onclick = function () { $('#importFile').click(); };
@@ -1644,7 +1726,6 @@ buildNutriFields();
 bind();
 renderSyncUI();
 route();
-mergeStaticFile();
 if (Sync.on()) Sync.now().catch(function () {});
 
 window.CookCore = C;
